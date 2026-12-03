@@ -1,9 +1,7 @@
+import EmployeeDashboard from './components/Dashboard/EmployeeDashboard'
+
 const App = () => {
-  return (
-    <div className="min-h-screen bg-gray-900 flex items-center justify-center">
-      <h1 className="text-4xl font-bold text-emerald-400">Employee Task Manager</h1>
-    </div>
-  )
+  return <EmployeeDashboard />
 }
 
 export default App
