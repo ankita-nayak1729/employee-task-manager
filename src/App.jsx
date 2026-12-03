@@ -1,13 +1,10 @@
-import { useEffect } from 'react'
+import { useContext } from 'react'
 import AdminDashboard from './components/Dashboard/AdminDashboard'
-import { setLocalStorage, getLocalStorage } from './utils/localStorage'
+import { AuthContext } from './context/AuthProvider'
 
 const App = () => {
-  useEffect(() => {
-    setLocalStorage()
-    const data = getLocalStorage()
-    console.log(data)
-  }, [])
+  const [userData] = useContext(AuthContext)
+  console.log(userData)
 
   return <AdminDashboard />
 }
