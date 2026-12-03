@@ -1,7 +1,7 @@
-import EmployeeDashboard from './components/Dashboard/EmployeeDashboard'
+import AdminDashboard from './components/Dashboard/AdminDashboard'
 
 const App = () => {
-  return <EmployeeDashboard />
+  return <AdminDashboard />
 }
 
 export default App
