@@ -5,9 +5,24 @@ import EmployeeDashboard from './components/Dashboard/EmployeeDashboard'
 import { AuthContext } from './context/AuthProvider'
 
 const App = () => {
-  const [user, setUser] = useState(null)
-  const [loggedInUserData, setLoggedInUserData] = useState(null)
+  const [session, setSession] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem('loggedInUser'))
+    } catch {
+      return null
+    }
+  })
   const [userData] = useContext(AuthContext)
+
+  const saveSession = (newSession) => {
+    localStorage.setItem('loggedInUser', JSON.stringify(newSession))
+    setSession(newSession)
+  }
+
+  const handleLogout = () => {
+    localStorage.removeItem('loggedInUser')
+    setSession(null)
+  }
 
   const handleLogin = (email, password) => {
     if (!userData) return
@@ -16,7 +31,7 @@ const App = () => {
       (a) => a.email === email && a.password === password
     )
     if (admin) {
-      setUser('admin')
+      saveSession({ role: 'admin' })
       return
     }
 
@@ -24,19 +39,25 @@ const App = () => {
       (e) => e.email === email && e.password === password
     )
     if (employee) {
-      setUser('employee')
-      setLoggedInUserData(employee)
+      saveSession({ role: 'employee', id: employee.id })
       return
     }
 
     alert('Invalid credentials')
   }
 
+  const employee =
+    session?.role === 'employee' && userData
+      ? userData.employees.find((e) => e.id === session.id)
+      : null
+
   return (
     <>
-      {!user && <Login handleLogin={handleLogin} />}
-      {user === 'admin' && <AdminDashboard />}
-      {user === 'employee' && <EmployeeDashboard data={loggedInUserData} />}
+      {!session && <Login handleLogin={handleLogin} />}
+      {session?.role === 'admin' && <AdminDashboard onLogout={handleLogout} />}
+      {session?.role === 'employee' && employee && (
+        <EmployeeDashboard data={employee} onLogout={handleLogout} />
+      )}
     </>
   )
 }
