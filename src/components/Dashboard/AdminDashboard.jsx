@@ -5,7 +5,7 @@ import AllTask from '../other/AllTask'
 const AdminDashboard = ({ onLogout }) => {
   return (
     <div className="min-h-screen w-full bg-gray-900 p-10">
-      <Header onLogout={onLogout} />
+      <Header name="Admin" onLogout={onLogout} />
       <CreateTask />
       <AllTask />
     </div>

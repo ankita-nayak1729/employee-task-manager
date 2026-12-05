@@ -5,9 +5,9 @@ import TaskList from '../TaskList/TaskList'
 const EmployeeDashboard = ({ data, onLogout }) => {
   return (
     <div className="h-screen w-full bg-gray-900 p-10">
-      <Header onLogout={onLogout} />
-      <TaskListNumbers />
-      <TaskList />
+      <Header name={data.firstName} onLogout={onLogout} />
+      <TaskListNumbers tasks={data.tasks} />
+      <TaskList tasks={data.tasks} />
     </div>
   )
 }

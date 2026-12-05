@@ -1,11 +1,11 @@
-const cards = [
-  { count: 0, label: 'New Task', color: 'bg-blue-400' },
-  { count: 3, label: 'Completed', color: 'bg-green-400' },
-  { count: 2, label: 'Accepted', color: 'bg-yellow-400' },
-  { count: 1, label: 'Failed', color: 'bg-red-400' },
-]
+const TaskListNumbers = ({ tasks }) => {
+  const cards = [
+    { count: tasks.filter((t) => t.newTask).length, label: 'New Task', color: 'bg-blue-400' },
+    { count: tasks.filter((t) => t.completed).length, label: 'Completed', color: 'bg-green-400' },
+    { count: tasks.filter((t) => t.active).length, label: 'Accepted', color: 'bg-yellow-400' },
+    { count: tasks.filter((t) => t.failed).length, label: 'Failed', color: 'bg-red-400' },
+  ]
 
-const TaskListNumbers = () => {
   return (
     <div className="mt-10 flex justify-between gap-5">
       {cards.map((card) => (
