@@ -7,7 +7,7 @@ const EmployeeDashboard = ({ data, onLogout }) => {
     <div className="h-screen w-full bg-gray-900 p-10">
       <Header name={data.firstName} onLogout={onLogout} />
       <TaskListNumbers tasks={data.tasks} />
-      <TaskList tasks={data.tasks} />
+      <TaskList tasks={data.tasks} employeeId={data.id} />
     </div>
   )
 }
