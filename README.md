@@ -2,6 +2,8 @@
 
 A role-based task management web app built with React. An Admin can create tasks and assign them to employees. Employees can accept tasks and mark them as completed or failed. Data is saved in the browser using localStorage.
 
+**Live demo:** https://employee-task-manager-sand.vercel.app
+
 ## Features
 
 - Separate Admin and Employee login
