@@ -1,16 +1,43 @@
-# React + Vite
+# Employee Task Manager
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A role-based task management web app built with React. An Admin can create tasks and assign them to employees. Employees can accept tasks and mark them as completed or failed. Data is saved in the browser using localStorage.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Separate Admin and Employee login
+- Login stays after a page refresh, and Log out works
+- Admin can create a task and assign it to an employee
+- Admin can see every employee's task counts
+- Employee sees their own tasks and live counts (New, Accepted, Completed, Failed)
+- Employee can accept a task and mark it completed or failed
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React (Vite)
+- Context API
+- Tailwind CSS
+- localStorage
 
-## Expanding the ESLint configuration
+## Screenshots
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+![Login](screenshots/login.png)
+![Admin Dashboard](screenshots/admin.png)
+![Employee Dashboard](screenshots/employee.png)
+
+## Demo Login Details
+
+- Admin: admin@example.com / 123
+- Employee: employee1@example.com / 123
+- Employee: employee2@example.com / 123
+- Employee: employee3@example.com / 123
+
+## Run Locally
+
+    git clone https://github.com/ankita-nayak1729/employee-task-manager.git
+    cd employee-task-manager
+    npm install
+    npm run dev
+
+## Note
+
+This is a demo project. Passwords are stored in plain text in localStorage, which is not safe for a real application. A real version would use a backend with proper authentication.
